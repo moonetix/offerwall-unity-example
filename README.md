@@ -57,14 +57,14 @@ npm start                 # listens on PORT (default 3000)
 | Variable | Required | Default | Purpose |
 | --- | --- | --- | --- |
 | `MOONETIX_API_KEY` | yes | | API key from the API page of your dashboard. Server only. |
-| `MOONETIX_POSTBACK_KEY` | yes | | Postback secret key from the Postback page. Server only. |
+| `MOONETIX_POSTBACK_KEY` | yes | | Postback secret key from the Postback section of your offerwall. Server only. |
 | `PORT` | no | `3000` | HTTP port |
 | `DATABASE_PATH` | no | `./data.sqlite` | SQLite file for players, balances and transactions |
 | `CURRENCY_NAME` | no | `Coins` | Currency label returned by `/api/balance` |
 
 In Unity, the Inspector holds the rest: **App Id** on `EarnButton` (default `YOUR_APP_ID`) and **Server Url** on `PlayerAccount` (default `http://127.0.0.1:3000`).
 
-Put the server behind https and save this postback URL on the Postback page:
+Put the server behind https and save this postback URL in the Postback section of your offerwall:
 
 ```text
 https://YOUR_HOST/moonetix/postback?user={user_id}&tx={transaction_id}&event={event_id}&status={status}&reward={reward}&payout={payout}&offer={offer_name}&hash={hash}
@@ -153,7 +153,7 @@ npx github:moonetix/postback-tester --preset moonetix \
 
 1. Run the game on a device and confirm the age check. The HUD shows your player ID, 1 on a fresh database.
 2. Tap Earn coins. The offerwall opens in a native screen. Check that an offer opens in the store or the browser and that back and close work.
-3. In the dashboard, open Offerwalls, your offerwall, Integration. Under Integration status, click **Send a test postback** with user ID `1` and status 1. You can also send one from the Postback page.
+3. In the dashboard, open Offerwalls, your offerwall, Integration. Under Integration status, click **Send a test postback** with user ID `1` and status 1. You can also send one from the Postback section.
 4. Close the offerwall or return to the game. The balance goes up once. Every attempt and your server's answer is listed under Reports, Postbacks.
 5. A status 2 test gets a new `test_` transaction ID that was never credited, so the server answers 200 and changes nothing.
 6. Test on a normal home or mobile connection. On a VPN or a cloud test device the offerwall shows a block page.
